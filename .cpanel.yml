@@ -1,0 +1,19 @@
+---
+deployment:
+  tasks:
+    - export PATH=/opt/cpanel/ea-nodejs*/bin:$PATH
+
+    # Go to your app folder (where cPanel clones it)
+    - cd /home/$USER/react-app
+
+    # Install dependencies
+    - npm install
+
+    # Build your Vite project
+    - npm run build
+
+    # Clear public_html
+    - rm -rf /home/$USER/public_html/*
+
+    # Copy build output to public_html
+    - cp -r dist/* /home/$USER/public_html/
